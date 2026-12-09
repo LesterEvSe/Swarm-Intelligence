@@ -47,9 +47,11 @@ def main():
 
     print(f"\n{'ітер.':>5} {'λ':>8} {'x':>9} {'y':>9} {'f':>10} "
           f"{'F':>10} {'поза, %':>8}")
+
     for h in pso.history:
         if h["t"] not in SHOW and h["t"] != params.iterations:
             continue
+
         x, y = h["gbest"]
         print(f"{h['t']:>5} {h['lam']:>8.3f} {x:>9.5f} {y:>9.5f} "
               f"{h['f']:>10.3e} {h['F']:>10.3e} {100 * h['outside']:>8.0f}")
@@ -57,6 +59,7 @@ def main():
     x, y = best["gbest"]
     k, dist = nearest_minimum(best["gbest"])
     mx, my = MINIMA[k]
+
     print(f"\nРозв'язок: x = {x:.6f}, y = {y:.6f}")
     print(f"f(x, y) = {best['f']:.3e}, g(x, y) = x + y = {x + y:.6f}, "
           f"порушення v = {best['v']:.3f}")

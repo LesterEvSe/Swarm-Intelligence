@@ -43,11 +43,13 @@ class PSO:
         pos = self.rng.uniform(LOW, HIGH, (n, 2))
         if self.params.init != "infeasible":
             return pos
+
         # keep only points with x + y < 0, draw again the rest
         while True:
             bad = pos.sum(axis=1) >= 0
             if not bad.any():
                 return pos
+
             pos[bad] = self.rng.uniform(LOW, HIGH, (bad.sum(), 2))
 
     def evaluate(self, pos):
@@ -69,6 +71,7 @@ class PSO:
         g = self.gbest(lam)
         f = self.pbest_f[g]
         v = self.pbest_v[g]
+
         self.history.append({
             "t": t,
             "lam": lam,
@@ -93,6 +96,17 @@ class PSO:
         np.clip(self.vel, -self.vmax, self.vmax, out=self.vel)
         self.pos += self.vel
 
+
+        # reflection from the border, velocity changes sign
+        # Maybe we need it :D (suppose not)
+        # low = self.pos < LOW
+        # high = self.pos > HIGH
+        # self.pos[low] = 2 * LOW - self.pos[low]
+        # self.pos[high] = 2 * HIGH - self.pos[high]
+        # self.vel[low | high] *= -1
+        # np.clip(self.pos, LOW, HIGH, out=self.pos)
+
+
         # a particle that left the box stops on its border
         out = (self.pos < LOW) | (self.pos > HIGH)
         np.clip(self.pos, LOW, HIGH, out=self.pos)
@@ -104,6 +118,7 @@ class PSO:
         new_fit = self.f + lam * self.v ** 2
         old_fit = self.pbest_f + lam * self.pbest_v ** 2
         better = new_fit < old_fit
+
         self.pbest[better] = self.pos[better]
         self.pbest_f[better] = self.f[better]
         self.pbest_v[better] = self.v[better]
@@ -112,8 +127,10 @@ class PSO:
         for t in range(1, self.params.iterations + 1):
             self.step(t)
             self.record(t)
+
             if on_iteration:
                 on_iteration(self, t)
+
         return self.history[-1]
 
     def hit_iteration(self, eps=1e-4):
@@ -121,4 +138,5 @@ class PSO:
         for h in self.history:
             if h["v"] == 0 and h["f"] < eps:
                 return h["t"]
+
         return None
