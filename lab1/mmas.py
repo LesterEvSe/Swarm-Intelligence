@@ -72,6 +72,9 @@ class MMAS:
         beta = self.params.beta
         weights = score ** alpha * self.eta[idx] ** beta
         probs = weights / weights.sum()
+
+        # Greedy algo
+        # return int(idx[weights.argmax()])
         return int(self.rng.choice(idx, p=probs))
 
     def build_order(self):
