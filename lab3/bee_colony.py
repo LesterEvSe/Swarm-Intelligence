@@ -69,6 +69,7 @@ class ABC:
         self.history.append({
             "t": t,
             "lam": lam,
+            "pos": self.foods.copy(),
             "best": self.best,
             "f": self.best_f,
             "v": self.best_v,
