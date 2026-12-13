@@ -53,6 +53,8 @@ class ABC:
     def lam_at(self, t):
         if self.penalty == "quad":
             return self.lam
+
+        # return self.lam * (1 + self.beta * t)
         return self.lam * np.exp(self.beta * t)
 
     def remember_best(self, lam):
@@ -108,6 +110,10 @@ class ABC:
         # employed bees: one bee for every source
         for i in range(self.n):
             self.try_neighbour(i, lam)
+
+        # softmax probability instead of "fitness"
+        # big_f = self.f + lam * self.v ** 2
+        # fitness = np.exp(-1.0 * (big_f - big_f.min()))
 
         # onlookers choose sources by fitness 1 / (1 + F)
         fitness = 1 / (1 + self.f + lam * self.v ** 2)
