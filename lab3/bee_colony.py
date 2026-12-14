@@ -12,12 +12,20 @@ MINIMA = np.array([
 ])
 
 
+def himmelblau(x, y):
+    return (x * x + y - 11) ** 2 + (x + y * y - 7) ** 2
+
+
 def evaluate(points):
     x = points[..., 0]
     y = points[..., 1]
-    f = (x ** 2 + y - 11) ** 2 + (x + y ** 2 - 7) ** 2
     v = np.maximum(0.0, -(x + y))
-    return f, v
+    return himmelblau(x, y), v
+
+
+# the same for one point, plain floats are faster here than numpy
+def evaluate_point(x, y):
+    return himmelblau(x, y), max(0.0, -(x + y))
 
 
 class ABC:
@@ -88,11 +96,11 @@ class ABC:
         j = self.rng.integers(2)
         phi = self.rng.uniform(-1, 1)
 
-        new = self.foods[i].copy()
-        new[j] += phi * (self.foods[i, j] - self.foods[k, j])
+        new = self.foods[i].tolist()
+        new[j] += phi * (new[j] - self.foods[k, j].item())
         new[j] = min(max(new[j], LOW), HIGH)
 
-        f, v = evaluate(new)
+        f, v = evaluate_point(*new)
         self.evaluations += 1
 
         # greedy selection between the source and the new point
@@ -111,10 +119,6 @@ class ABC:
         for i in range(self.n):
             self.try_neighbour(i, lam)
 
-        # softmax probability instead of "fitness"
-        # big_f = self.f + lam * self.v ** 2
-        # fitness = np.exp(-1.0 * (big_f - big_f.min()))
-
         # onlookers choose sources by fitness 1 / (1 + F)
         fitness = 1 / (1 + self.f + lam * self.v ** 2)
         prob = fitness / fitness.sum()
@@ -131,6 +135,7 @@ class ABC:
             self.trials[i] = 0
             self.evaluations += 1
             self.scouts += 1
+            self.remember_best(lam)  # the new point can be the best
 
     def run(self):
         for t in range(1, self.iterations + 1):
