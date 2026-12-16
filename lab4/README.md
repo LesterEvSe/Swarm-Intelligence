@@ -33,6 +33,9 @@ python main.py --plot 4     # trajectories of run 4 with a step slider
 python main.py --plot 18 --step 100
 ```
 
+On the plot: left/right arrows move the slider by 1 step, up/down by 10,
+Home goes to step 0, End to the last step.
+
 ## Runs
 
 | Runs  | Part | What                                              |

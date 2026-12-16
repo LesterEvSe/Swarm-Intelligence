@@ -92,4 +92,22 @@ def plot(no, run, res, step):
                     valstep=1)
     slider.on_changed(show)
     show(step)
+
+    # arrows: 1 step, up/down: 10, Home: start, End: last step
+    last = len(path) - 1
+
+    def on_key(event):
+        moves = {"right": 1, "left": -1, "up": 10, "down": -10}
+        if event.key == "home":
+            slider.set_val(0)
+        elif event.key == "end":
+            slider.set_val(last)
+        elif event.key in moves:
+            value = slider.val + moves[event.key]
+            slider.set_val(min(max(value, 0), last))
+
+    # these keys are matplotlib navigation keys by default
+    for name in ["keymap.back", "keymap.forward", "keymap.home"]:
+        plt.rcParams[name] = []
+    fig.canvas.mpl_connect("key_press_event", on_key)
     plt.show()
