@@ -10,7 +10,6 @@ def main():
     parser = argparse.ArgumentParser(description="APF, lab 4, variant 12")
     parser.add_argument("--part", type=int, choices=[1, 2, 3])
     parser.add_argument("--plot", type=int, help="run number to draw")
-    parser.add_argument("--step", type=int, help="step shown on the plot")
     args = parser.parse_args()
 
     runs = make_runs()
@@ -18,8 +17,7 @@ def main():
     if args.plot:
         run = runs[args.plot]
         res = run_one(run)
-        step = res["steps"] if args.step is None else args.step
-        plot(args.plot, run, res, step)
+        plot(args.plot, run, res)
         return
 
     results = {}

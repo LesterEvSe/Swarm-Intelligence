@@ -30,11 +30,11 @@ pip install -r requirements.txt
 python main.py              # all 23 runs, tables of parts I-III
 python main.py --part 2     # only one part
 python main.py --plot 4     # trajectories of run 4 with a step slider
-python main.py --plot 18 --step 100
+python main.py --plot 18    # run 18 (12 robots, beta = 1)
 ```
 
-On the plot: left/right arrows move the slider by 1 step, up/down by 10,
-Home goes to step 0, End to the last step.
+The plot opens on the last step. Left/right arrows move the slider by
+1 step, up/down by 10, Home goes to step 0, End to the last step.
 
 ## Runs
 

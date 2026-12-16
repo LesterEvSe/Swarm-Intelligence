@@ -57,9 +57,10 @@ def setup_axes(ax):
     ax.grid(alpha=0.3)
 
 
-def plot(no, run, res, step):
+def plot(no, run, res):
     path = res["path"]
     n = path.shape[1]
+    last = len(path) - 1
     colors = plt.cm.turbo(np.linspace(0.05, 0.95, n))
 
     fig = plt.figure(figsize=(8, 8.8))
@@ -72,7 +73,7 @@ def plot(no, run, res, step):
     for i in range(n):
         draw_robot(ax, i, path[:, i], run["goals"][i], colors[i])
 
-        disc = Circle(path[step, i], 0.5, facecolor=colors[i], alpha=0.35,
+        disc = Circle(path[last, i], 0.5, facecolor=colors[i], alpha=0.35,
                       edgecolor="black")
         ax.add_patch(disc)
         discs.append(disc)
@@ -88,14 +89,12 @@ def plot(no, run, res, step):
         ax.set_title(f"крок {k}")
         fig.canvas.draw_idle()
 
-    slider = Slider(slider_ax, "крок", 0, len(path) - 1, valinit=step,
+    slider = Slider(slider_ax, "крок", 0, last, valinit=last,
                     valstep=1)
     slider.on_changed(show)
-    show(step)
+    show(last)
 
     # arrows: 1 step, up/down: 10, Home: start, End: last step
-    last = len(path) - 1
-
     def on_key(event):
         moves = {"right": 1, "left": -1, "up": 10, "down": -10}
         if event.key == "home":
